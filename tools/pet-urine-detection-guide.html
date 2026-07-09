@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Urine Detection Guide — How to Find Hidden Urine with UV Light | OC Refresh</title>
+  <meta name="description" content="Step-by-step guide to detecting pet urine with a UV (blacklight) flashlight — what glows, what doesn't, how to read the results, and what to do next in Orange County." />
+  <link rel="canonical" href="https://ocrefresh.com/tools/pet-urine-detection-guide.html" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+  <style>
+    :root { --navy: #1B3A5B; --teal: #2E8B8B; --orange: #E07A2F; }
+    body { font-family: system-ui, sans-serif; background: #F8FAFC; }
+    .step-card { background: white; border-radius: 16px; padding: 28px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: white; font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .step-title { font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+    .step-body { color: #475569; line-height: 1.7; }
+    .tip-box { background: #F0FAFA; border-left: 4px solid var(--teal); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 14px 0; }
+    .warn-box { background: #FFF7ED; border-left: 4px solid var(--orange); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 14px 0; }
+    .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+    .result-item { border-radius: 10px; padding: 14px; }
+        .result-yes { background: #FEE2E2; border: 1px solid #FCA5A5; }
+    .result-no { background: #D1FAE5; border: 1px solid #6EE7B7; }
+    .severity-row { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+    .sev-badge { padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; }
+    .sev-low { background: #D1FAE5; color: #065F46; }
+    .sev-med { background: #FEF3C7; color: #92400E; }
+    .sev-high { background: #FEE2E2; color: #991B1B; }
+    .checklist-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F1F5F9; cursor: pointer; }
+    .check-box { width: 22px; height: 22px; border: 2px solid #CBD5E1; border-radius: 5px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.15s; margin-top: 2px; }
+    .check-box.checked { background: var(--teal); border-color: var(--teal); color: white; }
+    .checklist-text { color: #374151; font-size: 0.95rem; }
+    .checklist-text.checked { text-decoration: line-through; color: #9CA3AF; }
+    .supply-card { background: white; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; display: flex; align-items: center; gap: 12px; }
+    .supply-icon { font-size: 1.8rem; }
+    .supply-name { font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+    .supply-note { color: #64748B; font-size: 0.8rem; }
+    .decision-btn { display: block; width: 100%; padding: 16px; border-radius: 12px; font-weight: 700; font-size: 0.95rem; text-align: center; margin-bottom: 10px; text-decoration: none; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <div class="highlight-strip">🌬️ <strong>OC Refresh</strong> — Orange County Odor Removal &nbsp;·&nbsp; <a href="tel:+19493544313" class="underline">(949) 354-4313</a></div>
+  <header class="bg-navy sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <a href="/index.html"><img src="/assets/images/logo-dark.png" alt="OC Refresh" class="h-9 w-auto" /></a>
+      <a href="tel:+19493544313" class="btn-primary text-sm hidden sm:inline-flex">📞 (949) 354-4313</a>
+    </div>
+  </header>
+
+  <div class="max-w-2xl mx-auto px-4 py-10">
+
+    <div class="text-center mb-10">
+      <p style="color:var(--teal);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Professional Technique Guide</p>
+      <h1 style="font-size:1.9rem;font-weight:800;color:var(--navy);margin-bottom:10px;">Pet Urine Detection Guide</h1>
+      <p style="color:#64748B;">How to find every urine spot using a UV blacklight — the same method professionals use before any treatment begins.</p>
+    </div>
+
+    <!-- Why This Matters -->
+    <div style="background:var(--navy);color:white;border-radius:16px;padding:24px;margin-bottom:24px;">
+      <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:10px;">Why Detection Comes Before Treatment</h2>
+      <p style="opacity:0.85;font-size:0.9rem;line-height:1.7;">The #1 mistake homeowners make: treating the area they can see and smell, missing the areas they can't. Pet urine spreads 3-4x wider than the visible stain on the surface. UV detection reveals the actual contamination map — which is almost always larger than expected. Treating without this map means treating the wrong areas.</p>
+    </div>
+
+    <!-- Supplies -->
+    <h2 style="font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:14px;">What You Need</h2>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px;">
+      <div class="supply-card">
+        <div class="supply-icon">🔦</div>
+        <div><div class="supply-name">UV Blacklight Flashlight (365nm)</div><div class="supply-note">$15–$30 on Amazon. 365nm wavelength works best for urine detection. 395nm works but shows more false positives.</div></div>
+      </div>
+      <div class="supply-card">
+        <div class="supply-icon">📌</div>
+        <div><div class="supply-name">Painter's Tape or Sticky Notes</div><div class="supply-note">To mark each contaminated area while the room is dark — you won't remember all spots when lights come back on.</div></div>
+      </div>
+      <div class="supply-card">
+        <div class="supply-icon">📱</div>
+        <div><div class="supply-name">Phone Camera (optional)</div><div class="supply-note">Urine glows on camera — useful for documenting the full contamination map before treatment or for a property manager file.</div></div>
+      </div>
+    </div>
+
+    <!-- Step by Step -->
+    <h2 style="font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:14px;">Step-by-Step Detection Process</h2>
+
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div class="step-title">Make the room completely dark</div>
+      </div>
+      <div class="step-body">
+        <p>Close all blinds and curtains. Turn off every light. The room must be as dark as possible — UV flashlights only work for urine detection in near-total darkness. Even ambient light from a hallway can wash out faint urine fluorescence.</p>
+        <div class="tip-box"><strong>💡 Best time:</strong> Nighttime works best. If inspecting during the day, use thick blackout curtains or thick blankets over windows.</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div class="step-title">Let your eyes adjust for 30 seconds</div>
+      </div>
+      <div class="step-body">
+        <p>Before turning on the UV light, stand in the dark for 30 seconds. This allows your eyes to dark-adapt, making it significantly easier to spot faint fluorescence that you might otherwise miss.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div class="step-title">Sweep the light slowly in overlapping passes</div>
+      </div>
+      <div class="step-body">
+        <p>Hold the UV light 6–12 inches above the carpet and move it slowly in overlapping passes — like mowing a lawn. Don't rush. Urine spots that you scan too quickly can be missed, especially if the contamination is old and the fluorescence is faint.</p>
+        <div class="tip-box"><strong>💡 Technique:</strong> Move left-to-right in rows, overlapping each row by about 50%. Start along the baseboards — pets mark corners and walls far more than the center of a room.</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div class="step-title">Mark each spot immediately</div>
+      </div>
+      <div class="step-body">
+        <p>As soon as you see a glowing spot, place a piece of painter's tape or a sticky note on it before moving on. Do not try to remember the spots — you will forget some, especially if there are many. The goal is to mark every spot while the room is dark so you have a complete map when the lights come back on.</p>
+        <div class="warn-box"><strong>⚠️ Critical:</strong> The spots are almost always larger than they appear on the surface. The UV light shows what soaked in — the actual stain on the carpet face may look much smaller or may not be visible at all.</div>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num">5</div>
+        <div class="step-title">Check walls, baseboards, and furniture</div>
+      </div>
+      <div class="step-body">
+        <p>After the floor, check:</p>
+        <ul style="margin:10px 0 10px 20px;color:#475569;">
+          <li style="margin-bottom:6px;"><strong>Baseboards</strong> — male cats and dogs frequently spray vertical surfaces</li>
+          <li style="margin-bottom:6px;"><strong>Lower walls</strong> — up to about 18 inches from the floor</li>
+          <li style="margin-bottom:6px;"><strong>Furniture legs</strong> — especially wood legs that absorb urine</li>
+          <li style="margin-bottom:6px;"><strong>Under doors and in closets</strong> — pets often use corners just inside doorways</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-num">6</div>
+        <div class="step-title">Turn on lights and evaluate the map</div>
+      </div>
+      <div class="step-body">
+        <p>Turn on the lights and look at your tape/sticky note map. This gives you the full picture of what needs treatment. Take a photo of the mapped area for your records before removing the markers.</p>
+        <div class="tip-box"><strong>💡 If the map is large:</strong> Multiple overlapping spots or large areas (more than 2 sq ft) that include padding saturation are indicators that professional treatment will be needed. Surface-only enzyme cleaner will not reach the source.</div>
+      </div>
+    </div>
+
+    <!-- What Glows vs Doesn't -->
+    <h2 style="font-size:1.2rem;font-weight:800;color:var(--navy);margin:24px 0 14px;">What Glows Under UV — and What Doesn't</h2>
+
+    <div class="result-grid">
+      <div class="result-item result-yes">
+        <div style="font-weight:700;color:#991B1B;margin-bottom:8px;">🟡 Glows = Likely Urine</div>
+        <ul style="font-size:0.85rem;color:#7F1D1D;list-style:disc;padding-left:16px;line-height:1.7;">
+          <li>Yellowish-green glow</li>
+          <li>Irregular shaped stain</li>
+          <li>Concentrated in corners and along walls</li>
+          <li>Multiple overlapping spots</li>
+        </ul>
+      </div>
+      <div class="result-item result-no">
+        <div style="font-weight:700;color:#065F46;margin-bottom:8px;">✅ May Not Be Urine</div>
+        <ul style="font-size:0.85rem;color:#064E3B;list-style:disc;padding-left:16px;line-height:1.7;">
+          <li>Bright white-blue glow (optical brighteners in carpet fibers)</li>
+          <li>Uniform glow across the whole carpet</li>
+          <li>Straight-edged glow (likely cleaning product)</li>
+          <li>Glow only on seams or edges</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Interpreting Results -->
+    <h2 style="font-size:1.2rem;font-weight:800;color:var(--navy);margin:24px 0 14px;">Interpreting What You Found</h2>
+
+    <div class="severity-row">
+      <div class="sev-badge sev-low">🟢 1–2 small spots</div>
+      <div class="sev-badge sev-med">🟡 3–5 spots or 1 large area</div>
+      <div class="sev-badge sev-high">🔴 Many spots or whole-room</div>
+    </div>
+
+    <div style="background:white;border-radius:12px;padding:20px;border:1px solid #E2E8F0;margin-bottom:20px;">
+      <div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #F1F5F9;">
+        <div style="font-weight:700;color:#065F46;margin-bottom:4px;">🟢 1–2 isolated spots, small area</div>
+        <div style="color:#475569;font-size:0.9rem;">Recent, surface-level contamination. Enzyme cleaner with adequate dwell time has a reasonable chance of working. Follow up with ozone for best results.</div>
+      </div>
+      <div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #F1F5F9;">
+        <div style="font-weight:700;color:#92400E;margin-bottom:4px;">🟡 Multiple spots or one large area</div>
+        <div style="color:#475569;font-size:0.9rem;">Likely padding involvement. Peel back a corner to check — if the padding is stained yellow or brown, replacement is more reliable than treatment. Professional enzyme + ozone recommended.</div>
+      </div>
+      <div>
+        <div style="font-weight:700;color:#991B1B;margin-bottom:4px;">🔴 Extensive or whole-room contamination</div>
+        <div style="color:#475569;font-size:0.9rem;">Almost certainly subfloor involvement. Professional assessment needed before any treatment — source must be found and addressed before new flooring goes down.</div>
+      </div>
+    </div>
+
+    <!-- Next Steps -->
+    <h2 style="font-size:1.2rem;font-weight:800;color:var(--navy);margin:24px 0 14px;">What to Do After Detection</h2>
+
+    <div style="background:white;border-radius:14px;padding:20px;border:1px solid #E2E8F0;margin-bottom:20px;" id="checklist">
+      <p style="font-weight:700;color:var(--navy);margin-bottom:12px;">Post-Detection Checklist</p>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="checklist-text">Photograph the full contamination map (tape markers in place)</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="checklist-text">Peel back a corner in the largest spot — check padding color and smell</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="checklist-text">If padding is yellow/brown — call a professional before spending on carpet cleaning</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="checklist-text">If spots are small and recent — apply enzyme cleaner with 20+ minute dwell time</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="checklist-text">Do NOT use steam cleaner on urine spots — heat sets uric acid permanently</div>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <div class="checklist-text">Reassess with UV light after treatment — confirmation the source is gone</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div style="background:var(--navy);border-radius:16px;padding:24px;text-align:center;color:white;margin-bottom:20px;">
+      <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:8px;">Found More Than You Expected?</h2>
+      <p style="opacity:0.85;font-size:0.9rem;margin-bottom:16px;">Most people do. If the contamination map is large or you can see padding staining, professional assessment is the right next step — before spending money on treatments that can't reach the source.</p>
+      <a href="/free-quote.html" style="display:inline-block;background:var(--orange);color:white;padding:14px 28px;border-radius:8px;font-weight:700;text-decoration:none;margin-bottom:10px;">Get a Free Assessment →</a><br>
+      <a href="tel:+19493544313" style="display:inline-block;background:rgba(255,255,255,0.15);color:white;padding:12px 24px;border-radius:8px;font-weight:700;text-decoration:none;font-size:0.9rem;">📞 Call (949) 354-4313</a>
+    </div>
+
+    <!-- Related -->
+    <div style="background:#EAF2F2;border-radius:12px;padding:20px;">
+      <p style="font-weight:700;color:var(--navy);margin-bottom:10px;">Related Resources</p>
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;">
+        <li><a href="/tools/odor-severity-assessment.html" style="color:var(--teal);font-weight:600;text-decoration:none;">→ Odor Severity Assessment — Do You Need a Pro?</a></li>
+        <li><a href="/tools/odor-cost-calculator.html" style="color:var(--teal);font-weight:600;text-decoration:none;">→ Estimate Your Treatment Cost</a></li>
+        <li><a href="/blog/how-to-find-where-pet-odor-is-coming-from.html" style="color:var(--teal);font-weight:600;text-decoration:none;">→ How to Find Pet Odor Sources</a></li>
+        <li><a href="/pet-odor-removal-orange-county.html" style="color:var(--teal);font-weight:600;text-decoration:none;">→ Pet Odor Removal Services — OC Refresh</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer class="bg-navy text-slate-400 text-center py-8 mt-12 text-sm">
+    <p>© 2026 OC Refresh — Orange County Odor Removal &nbsp;·&nbsp; <a href="/index.html" class="hover:text-white">Home</a> &nbsp;·&nbsp; <a href="/free-quote.html" class="hover:text-white">Free Quote</a></p>
+  </footer>
+
+  <script>
+    function toggleCheck(item) {
+      const box = item.querySelector('.check-box');
+      const text = item.querySelector('.checklist-text');
+      box.classList.toggle('checked');
+      text.classList.toggle('checked');
+    }
+  </script>
+</body>
+</html>

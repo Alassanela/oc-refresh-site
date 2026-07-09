@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odor Severity Assessment | Do You Need Professional Treatment? | OC Refresh</title>
+  <meta name="description" content="Find out if your odor situation requires professional treatment. Answer 6 questions to get a severity score and specific recommendations for Orange County homeowners." />
+  <link rel="canonical" href="https://ocrefresh.com/tools/odor-severity-assessment.html" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+  <style>
+    :root { --navy: #1B3A5B; --teal: #2E8B8B; --orange: #E07A2F; }
+    body { font-family: system-ui, sans-serif; background: #F8FAFC; }
+    .q-card { background: white; border-radius: 16px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 20px; display: none; }
+    .q-card.active { display: block; }
+    .q-title { font-size: 1.2rem; font-weight: 800; color: var(--navy); margin-bottom: 16px; }
+    .opt { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 2px solid #E2E8F0; border-radius: 10px; cursor: pointer; margin-bottom: 10px; transition: all 0.15s; background: white; width: 100%; text-align: left; }
+    .opt:hover { border-color: var(--teal); background: #F0FAFA; }
+    .opt.picked { border-color: var(--teal); background: #EBF7F7; font-weight: 600; color: var(--navy); }
+    .opt .score-badge { margin-left: auto; font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 20px; background: #F1F5F9; color: #64748B; flex-shrink: 0; }
+    .score-meter { height: 20px; border-radius: 10px; background: #E2E8F0; overflow: hidden; margin: 12px 0; }
+    .score-fill { height: 100%; border-radius: 10px; transition: width 0.5s; }
+    .result-box { border-radius: 16px; padding: 28px; margin-bottom: 20px; }
+    .diy-box { background: #D1FAE5; border: 2px solid #10B981; }
+    .pro-box { background: #FEF3C7; border: 2px solid #F59E0B; }
+    .urgent-box { background: #FEE2E2; border: 2px solid #EF4444; }
+    .rec-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .rec-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+    .progress-dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 24px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #E2E8F0; transition: background 0.2s; }
+    .dot.done { background: var(--teal); }
+    .dot.current { background: var(--navy); }
+    .nav-row { display: flex; justify-content: space-between; margin-top: 20px; }
+    .btn-n { padding: 12px 28px; border-radius: 8px; font-weight: 700; cursor: pointer; border: none; font-size: 0.95rem; }
+    .btn-next { background: var(--navy); color: white; }
+    .btn-back { background: #F1F5F9; color: #475569; }
+    .btn-cta { background: var(--orange); color: white; padding: 16px 32px; border-radius: 10px; font-weight: 700; font-size: 1rem; text-decoration: none; display: block; text-align: center; margin-top: 12px; }
+  </style>
+</head>
+<body>
+
+  <div class="highlight-strip">🌬️ <strong>OC Refresh</strong> — Orange County Odor Removal &nbsp;·&nbsp; <a href="tel:+19493544313" class="underline">(949) 354-4313</a></div>
+  <header class="bg-navy sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <a href="/index.html"><img src="/assets/images/logo-dark.png" alt="OC Refresh" class="h-9 w-auto" /></a>
+      <a href="tel:+19493544313" class="btn-primary text-sm hidden sm:inline-flex">📞 (949) 354-4313</a>
+    </div>
+  </header>
+
+  <div class="max-w-xl mx-auto px-4 py-10">
+
+    <div class="text-center mb-8">
+      <p style="color:var(--teal);font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Free Assessment Tool</p>
+      <h1 style="font-size:1.8rem;font-weight:800;color:var(--navy);margin-bottom:8px;">Odor Severity Assessment</h1>
+      <p style="color:#64748B;font-size:0.95rem;">6 questions. Tells you if DIY is enough — or if you need a professional.</p>
+    </div>
+
+    <div class="progress-dots" id="dots">
+      <div class="dot current" id="dot-0"></div>
+      <div class="dot" id="dot-1"></div>
+      <div class="dot" id="dot-2"></div>
+      <div class="dot" id="dot-3"></div>
+      <div class="dot" id="dot-4"></div>
+      <div class="dot" id="dot-5"></div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-card active" id="q-0">
+      <div class="q-title">1. Can you smell the odor when you first walk in the front door?</div>
+      <button class="opt" onclick="answer(0,0,'No — only after being in the space a while')"><span>No — only after being in the room a while</span><span class="score-badge">+0</span></button>
+      <button class="opt" onclick="answer(0,2,'Sometimes — depends on the day or weather')"><span>Sometimes — depends on the day or temperature</span><span class="score-badge">+2</span></button>
+      <button class="opt" onclick="answer(0,4,'Yes — detected immediately at the door')"><span>Yes — detected immediately at the door</span><span class="score-badge">+4</span></button>
+      <button class="opt" onclick="answer(0,6,'Yes — it hits you hard before you even enter')"><span>Yes — it hits you hard before fully entering</span><span class="score-badge">+6</span></button>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card" id="q-1">
+      <div class="q-title">2. Have you already tried to clean or treat the odor?</div>
+      <button class="opt" onclick="answer(1,0,'No — first time addressing it')"><span>No — first time addressing it</span><span class="score-badge">+0</span></button>
+      <button class="opt" onclick="answer(1,1,'Yes — basic cleaning, helped temporarily')"><span>Yes — basic cleaning, helped for a few days</span><span class="score-badge">+1</span></button>
+      <button class="opt" onclick="answer(1,3,'Yes — enzyme or store cleaner, smell came back')"><span>Yes — enzyme or store products, smell came back</span><span class="score-badge">+3</span></button>
+      <button class="opt" onclick="answer(1,5,'Yes — multiple attempts, smell keeps returning')"><span>Yes — multiple attempts, smell keeps returning</span><span class="score-badge">+5</span></button>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card" id="q-2">
+      <div class="q-title">3. What does the carpet feel like in the most affected area?</div>
+      <button class="opt" onclick="answer(2,0,'No carpet — hard floors only')"><span>No carpet — hard floors only</span><span class="score-badge">+0</span></button>
+      <button class="opt" onclick="answer(2,1,'Normal — no visible staining or dampness')"><span>Normal — no visible staining or dampness</span><span class="score-badge">+1</span></button>
+      <button class="opt" onclick="answer(2,3,'Visible staining but feels normal')"><span>Visible staining but feels normal when pressed</span><span class="score-badge">+3</span></button>
+      <button class="opt" onclick="answer(2,5,'Stiff or crunchy — contamination dried in padding')"><span>Stiff, crunchy, or spongy — contamination in padding</span><span class="score-badge">+5</span></button>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card" id="q-3">
+      <div class="q-title">4. Does the smell get worse on warm or humid days?</div>
+      <button class="opt" onclick="answer(3,0,'No — consistent regardless of weather')"><span>No — consistent regardless of weather</span><span class="score-badge">+0</span></button>
+      <button class="opt" onclick="answer(3,2,'Slightly worse in warm weather')"><span>Slightly worse in warm weather</span><span class="score-badge">+2</span></button>
+      <button class="opt" onclick="answer(3,4,'Noticeably worse in heat or humidity')"><span>Noticeably worse in heat or humidity</span><span class="score-badge">+4</span></button>
+      <button class="opt" onclick="answer(3,5,'Much worse — nearly unbearable on hot days')"><span>Much worse — nearly unbearable on hot or humid days</span><span class="score-badge">+5</span></button>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card" id="q-4">
+      <div class="q-title">5. How long has the odor been present?</div>
+      <button class="opt" onclick="answer(4,0,'Less than 2 weeks — very recent')"><span>Less than 2 weeks — very recent</span><span class="score-badge">+0</span></button>
+      <button class="opt" onclick="answer(4,1,'2 weeks to 3 months')"><span>2 weeks to 3 months</span><span class="score-badge">+1</span></button>
+      <button class="opt" onclick="answer(4,3,'3 months to 1 year')"><span>3 months to 1 year</span><span class="score-badge">+3</span></button>
+      <button class="opt" onclick="answer(4,5,'More than 1 year or unknown history')"><span>More than 1 year, or unknown previous occupants</span><span class="score-badge">+5</span></button>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card" id="q-5">
+      <div class="q-title">6. Is the odor present in more than one room?</div>
+      <button class="opt" onclick="answer(5,0,'Isolated to one small area')"><span>Isolated to one small area or room</span><span class="score-badge">+0</span></button>
+      <button class="opt" onclick="answer(5,2,'Present in one full room')"><span>Present throughout one full room</span><span class="score-badge">+2</span></button>
+      <button class="opt" onclick="answer(5,4,'Multiple rooms affected')"><span>Multiple rooms affected</span><span class="score-badge">+4</span></button>
+      <button class="opt" onclick="answer(5,6,'Whole home or unit is affected')"><span>Whole home or unit — pervasive throughout</span><span class="score-badge">+6</span></button>
+    </div>
+
+    <!-- RESULT -->
+    <div class="q-card" id="q-result" style="display:none;">
+      <div class="text-center mb-6">
+        <p style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B;margin-bottom:4px;">Your Severity Score</p>
+        <div style="font-size:3rem;font-weight:800;color:var(--navy);" id="score-display">0</div>
+        <div style="font-size:0.85rem;font-weight:700;" id="score-label">out of 27</div>
+        <div class="score-meter mt-4">
+          <div class="score-fill" id="score-fill" style="width:0%;background:var(--teal);"></div>
+        </div>
+      </div>
+
+      <div id="result-content"></div>
+
+      <div style="background:#EAF2F2;border-radius:10px;padding:16px;margin-top:20px;">
+        <p style="font-weight:700;color:var(--navy);margin-bottom:8px;">Related Tools</p>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;">
+          <li><a href="/tools/odor-cost-calculator.html" style="color:var(--teal);font-weight:600;text-decoration:none;">→ Estimate Your Treatment Cost</a></li>
+          <li><a href="/tools/pet-urine-detection-guide.html" style="color:var(--teal);font-weight:600;text-decoration:none;">→ Pet Urine Detection Guide</a></li>
+          <li><a href="/tools/odor-removal-guide.html" style="color:var(--teal);font-weight:600;text-decoration:none;">→ Complete Odor Removal Guide</a></li>
+        </ul>
+      </div>
+
+      <button onclick="restartQuiz()" style="display:block;width:100%;text-align:center;margin-top:16px;background:none;border:none;color:#94A3B8;font-size:0.85rem;cursor:pointer;">Start over</button>
+    </div>
+
+    <div class="nav-row" id="nav-row">
+      <button class="btn-n btn-back" id="btn-back" onclick="goBack()" style="display:none;">← Back</button>
+      <div></div>
+    </div>
+
+  </div>
+
+  <footer class="bg-navy text-slate-400 text-center py-8 mt-12 text-sm">
+    <p>© 2026 OC Refresh — Orange County Odor Removal &nbsp;·&nbsp; <a href="/index.html" class="hover:text-white">Home</a> &nbsp;·&nbsp; <a href="/free-quote.html" class="hover:text-white">Free Quote</a></p>
+  </footer>
+
+  <script>
+    const scores = [null, null, null, null, null, null];
+    const labels = [null, null, null, null, null, null];
+    let current = 0;
+
+    function answer(q, score, label) {
+      scores[q] = score;
+      labels[q] = label;
+      document.getElementById('q-' + q).querySelectorAll('.opt').forEach(o => o.classList.remove('picked'));
+      event.currentTarget.classList.add('picked');
+      updateDots(q, true);
+      setTimeout(() => {
+        if (q < 5) goTo(q + 1);
+        else showResult();
+      }, 350);
+    }
+
+    function goTo(n) {
+      document.querySelectorAll('.q-card').forEach(c => c.classList.remove('active'));
+      document.getElementById('q-' + n).classList.remove('active');
+      document.getElementById('q-' + n).style.display = 'block';
+      document.getElementById('q-' + n).classList.add('active');
+      current = n;
+      updateDots(n, false);
+      document.getElementById('btn-back').style.display = n > 0 ? 'block' : 'none';
+    }
+
+    function goBack() {
+      if (current > 0) goTo(current - 1);
+    }
+
+    function updateDots(active, done) {
+      for (let i = 0; i < 6; i++) {
+        const d = document.getElementById('dot-' + i);
+        d.className = 'dot';
+        if (scores[i] !== null) d.classList.add('done');
+        if (i === active && !done) d.classList.add('current');
+      }
+    }
+
+    function showResult() {
+      document.querySelectorAll('.q-card').forEach(c => { c.classList.remove('active'); c.style.display = 'none'; });
+      document.querySelectorAll('.dot').forEach(d => { d.className = 'dot done'; });
+      document.getElementById('nav-row').style.display = 'none';
+
+      const total = scores.reduce((a, b) => a + (b || 0), 0);
+      const maxScore = 27;
+      const pct = Math.round((total / maxScore) * 100);
+
+      document.getElementById('q-result').style.display = 'block';
+      document.getElementById('score-display').textContent = total;
+
+      setTimeout(() => {
+        document.getElementById('score-fill').style.width = pct + '%';
+        if (pct < 30) document.getElementById('score-fill').style.background = '#10B981';
+        else if (pct < 60) document.getElementById('score-fill').style.background = '#F59E0B';
+        else document.getElementById('score-fill').style.background = '#EF4444';
+      }, 100);
+
+      let html = '';
+      if (total <= 7) {
+        html = `<div class="result-box diy-box">
+          <h2 style="color:#065F46;font-size:1.3rem;font-weight:800;margin-bottom:8px;">✅ DIY Treatment May Be Sufficient</h2>
+          <p style="color:#065F46;font-size:0.95rem;">Your score suggests a mild to early-stage odor situation. Correctly applied enzyme cleaner with adequate dwell time, followed by thorough ventilation, may resolve this without professional treatment.</p>
+        </div>
+        <h3 style="font-weight:700;color:var(--navy);margin-bottom:12px;">What to try first:</h3>
+        <div class="rec-item"><span class="rec-icon">1️⃣</span><div><strong>UV flashlight inspection</strong> — locate every contaminated area before treating. Don't guess.</div></div>
+        <div class="rec-item"><span class="rec-icon">2️⃣</span><div><strong>Enzyme cleaner with 20-min dwell time</strong> — apply generously, do not rush. Spray and wipe does not work.</div></div>
+        <div class="rec-item"><span class="rec-icon">3️⃣</span><div><strong>Extract and ventilate</strong> — wet/dry vacuum extraction, then thorough airing.</div></div>
+        <div class="rec-item"><span class="rec-icon">4️⃣</span><div><strong>Reassess in 48 hours</strong> — if smell returns, the contamination is deeper than the surface.</div></div>
+        <p style="color:#64748B;font-size:0.85rem;margin-top:16px;">If the smell returns after a correct DIY attempt, call us — it means the contamination is in the padding or subfloor where DIY cannot reach.</p>
+        <a href="/free-quote.html" class="btn-cta" style="background:var(--teal);">Get a Free Quote if DIY Doesn't Work →</a>`;
+      } else if (total <= 16) {
+        html = `<div class="result-box pro-box">
+          <h2 style="color:#92400E;font-size:1.3rem;font-weight:800;margin-bottom:8px;">⚠️ Professional Treatment Recommended</h2>
+          <p style="color:#92400E;font-size:0.95rem;">Your score indicates a moderate odor situation where DIY products are unlikely to achieve permanent results. The contamination has likely reached beyond the carpet surface.</p>
+        </div>
+        <h3 style="font-weight:700;color:var(--navy);margin-bottom:12px;">Why professional treatment is the right call:</h3>
+        <div class="rec-item"><span class="rec-icon">🔦</span><div><strong>Source assessment first</strong> — UV inspection and moisture metering to determine exact contamination depth before any treatment begins.</div></div>
+        <div class="rec-item"><span class="rec-icon">🧪</span><div><strong>Enzyme treatment at depth</strong> — professional-grade enzyme application in quantities sufficient to reach padding and subfloor contamination.</div></div>
+        <div class="rec-item"><span class="rec-icon">🌀</span><div><strong>Ozone follow-up</strong> — clears residual airborne and surface odor molecules after the source has been treated.</div></div>
+        <div class="rec-item"><span class="rec-icon">📋</span><div><strong>Before-and-after documentation</strong> — written IAQ report documenting the improvement for your records.</div></div>
+        <a href="tel:+19493544313" class="btn-cta">📞 Call (949) 354-4313 — Same-Day Available</a>
+        <a href="/free-quote.html" class="btn-cta" style="background:var(--teal);margin-top:8px;">Get a Free Quote →</a>`;
+      } else {
+        html = `<div class="result-box urgent-box">
+          <h2 style="color:#991B1B;font-size:1.3rem;font-weight:800;margin-bottom:8px;">🚨 Significant Treatment Required</h2>
+          <p style="color:#991B1B;font-size:0.95rem;">Your score indicates a serious odor situation — likely with deep contamination in the carpet padding, subfloor, or structural materials. DIY treatment will not solve this. Professional source treatment is essential.</p>
+        </div>
+        <h3 style="font-weight:700;color:var(--navy);margin-bottom:12px;">What this likely means:</h3>
+        <div class="rec-item"><span class="rec-icon">❌</span><div><strong>Carpet padding is saturated</strong> — padding that has absorbed urine or other contamination over time cannot be treated reliably. Replacement is the correct solution.</div></div>
+        <div class="rec-item"><span class="rec-icon">❌</span><div><strong>Subfloor involvement possible</strong> — long-term contamination often penetrates below the padding into the subfloor, requiring sealing with shellac-based primer before new flooring.</div></div>
+        <div class="rec-item"><span class="rec-icon">✅</span><div><strong>Professional sequence:</strong> UV inspection → padding replacement → subfloor sealing if needed → new carpet → ozone treatment. This is the only path to permanent results.</div></div>
+        <a href="tel:+19493544313" class="btn-cta">📞 Call Now — (949) 354-4313</a>
+        <a href="/free-quote.html" class="btn-cta" style="background:var(--teal);margin-top:8px;">Get a Free On-Site Assessment →</a>`;
+      }
+
+      document.getElementById('result-content').innerHTML = html;
+    }
+
+    function restartQuiz() {
+      scores.fill(null); labels.fill(null); current = 0;
+      document.querySelectorAll('.q-card').forEach(c => { c.classList.remove('active'); c.style.display = 'none'; });
+      document.querySelectorAll('.opt').forEach(o => o.classList.remove('picked'));
+      document.getElementById('q-result').style.display = 'none';
+      document.getElementById('nav-row').style.display = 'flex';
+      document.getElementById('q-0').style.display = 'block';
+      document.getElementById('q-0').classList.add('active');
+      document.getElementById('btn-back').style.display = 'none';
+      updateDots(0, false);
+    }
+  </script>
+</body>
+</html>

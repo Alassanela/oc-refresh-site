@@ -1,0 +1,46 @@
+# Use DecapBridge PKCE auth (required)
+backend:
+  name: git-gateway
+  repo: Alassanela/oc-refresh-site
+  branch: main
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/ed3a32c4-4410-4b8a-ab67-b482d0a21133/pkce
+  auth_token_endpoint: /sites/ed3a32c4-4410-4b8a-ab67-b482d0a21133/token
+  gateway_url: https://gateway.decapbridge.com
+
+# See who did what (optional)
+commit_messages:
+  create: 'Create {{collection}} "{{slug}}" - {{author-name}} <{{author-login}}> via DecapBridge'
+  update: 'Update {{collection}} "{{slug}}" - {{author-name}} <{{author-login}}> via DecapBridge'
+
+# Allow editorial workflow (draft → review → publish)
+publish_mode: editorial_workflow
+
+# Where media uploads go
+media_folder: "assets/images/blog"
+public_folder: "/assets/images/blog"
+
+collections:
+  - name: "blog"
+    label: "Blog Posts"
+    folder: "blog/posts"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Title", name: "title", widget: "string", hint: "Keep under 60 characters for best SEO" }
+      - { label: "Meta Description", name: "description", widget: "string", hint: "Keep under 160 characters. This shows in Google search results." }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "Pet Odor Removal", value: "pet-odor" }
+          - { label: "Smoke Odor Removal", value: "smoke-odor" }
+          - { label: "Vehicle Odor", value: "vehicle-odor" }
+          - { label: "Property Managers", value: "property-managers" }
+          - { label: "Odor Removal Tips", value: "tips" }
+          - { label: "OC Refresh News", value: "news" }
+      - { label: "Body", name: "body", widget: "markdown", hint: "Write your post here. Use ## for headings, **bold** for emphasis." }

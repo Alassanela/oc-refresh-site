@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odor Removal Cost Calculator Orange County | OC Refresh</title>
+  <meta name="description" content="Estimate your odor removal cost instantly. Enter your situation and get a real price range for pet, smoke, or urine odor removal in Orange County, CA." />
+  <link rel="canonical" href="https://ocrefresh.com/tools/odor-cost-calculator.html" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "OC Refresh Odor Removal Cost Calculator",
+    "description": "Estimate odor removal cost for pet, smoke, and urine odors in Orange County, CA.",
+    "url": "https://ocrefresh.com/tools/odor-cost-calculator.html",
+    "applicationCategory": "UtilityApplication",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "OC Refresh",
+      "telephone": "+19493544313",
+      "url": "https://ocrefresh.com"
+    }
+  }
+  </script>
+  <style>
+    :root { --navy: #1B3A5B; --teal: #2E8B8B; --orange: #E07A2F; }
+    body { font-family: system-ui, sans-serif; background: #F8FAFC; }
+    .step { display: none; }
+    .step.active { display: block; }
+    .option-btn {
+      width: 100%; text-align: left; padding: 16px 20px;
+      border: 2px solid #E2E8F0; border-radius: 12px;
+      background: white; cursor: pointer; transition: all 0.15s;
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.95rem; color: #334155;
+    }
+    .option-btn:hover { border-color: var(--teal); background: #F0FAFA; }
+    .option-btn.selected { border-color: var(--teal); background: #F0FAFA; color: var(--navy); font-weight: 600; }
+    .option-btn .emoji { font-size: 1.4rem; flex-shrink: 0; }
+    .progress-bar { height: 6px; background: #E2E8F0; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--teal); border-radius: 3px; transition: width 0.3s; }
+    .result-card { background: white; border-radius: 16px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .price-range { font-size: 2.4rem; font-weight: 800; color: var(--teal); }
+    .factor-tag { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin: 3px; }
+    .factor-up { background: #FEF3C7; color: #92400E; }
+    .factor-down { background: #D1FAE5; color: #065F46; }
+    .nav-btn { padding: 12px 28px; border-radius: 8px; font-weight: 700; cursor: pointer; border: none; font-size: 0.95rem; }
+    .btn-next { background: var(--navy); color: white; }
+    .btn-back { background: #F1F5F9; color: #475569; }
+    .btn-next:hover { background: #0F2940; }
+    .btn-cta { background: var(--orange); color: white; padding: 16px 32px; border-radius: 10px; font-weight: 700; font-size: 1rem; text-decoration: none; display: inline-block; }
+    .step-label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teal); margin-bottom: 6px; }
+    .step-title { font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .step-sub { color: #64748B; font-size: 0.9rem; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="highlight-strip">🌬️ <strong>OC Refresh</strong> — Orange County Odor Removal &nbsp;·&nbsp; <a href="tel:+19493544313" class="underline">(949) 354-4313</a></div>
+  <header class="bg-navy sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <a href="/index.html"><img src="/assets/images/logo-dark.png" alt="OC Refresh" class="h-9 w-auto" /></a>
+      <a href="tel:+19493544313" class="btn-primary text-sm hidden sm:inline-flex">📞 (949) 354-4313</a>
+    </div>
+  </header>
+
+  <div class="max-w-2xl mx-auto px-4 py-10">
+
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <p class="step-label" style="color:var(--teal);">Free Estimation Tool</p>
+      <h1 style="font-size:1.8rem;font-weight:800;color:var(--navy);margin-bottom:8px;">Odor Removal Cost Calculator</h1>
+      <p style="color:#64748B;">Answer 5 quick questions to get a realistic price range for your situation in Orange County.</p>
+    </div>
+
+    <!-- Progress -->
+    <div class="mb-6">
+      <div class="flex justify-between text-xs text-slate-500 mb-2">
+        <span id="step-counter">Step 1 of 5</span>
+        <span id="step-pct">20%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:20%"></div>
+      </div>
+    </div>
+
+    <!-- STEP 1: Odor Type -->
+    <div class="step active" id="step-1">
+      <div class="step-label">Step 1 of 5</div>
+      <div class="step-title">What type of odor are you dealing with?</div>
+      <div class="step-sub">Choose the primary odor — you can describe more detail later.</div>
+      <div class="space-y-3">
+        <button class="option-btn" onclick="select(1,'pet','🐾','Pet odor (dog, cat, urine)')">
+          <span class="emoji">🐾</span><span>Pet odor — dog, cat, or animal urine</span>
+        </button>
+        <button class="option-btn" onclick="select(1,'smoke','🚬','Cigarette / cannabis smoke')">
+          <span class="emoji">🚬</span><span>Cigarette, cannabis, or tobacco smoke</span>
+        </button>
+        <button class="option-btn" onclick="select(1,'mold','💧','Mold or mildew odor')">
+          <span class="emoji">💧</span><span>Mold, mildew, or musty odor</span>
+        </button>
+        <button class="option-btn" onclick="select(1,'vehicle','🚗','Vehicle odor')">
+          <span class="emoji">🚗</span><span>Vehicle — car, truck, or RV</span>
+        </button>
+        <button class="option-btn" onclick="select(1,'bio','⚠️','Biological or decomposition')">
+          <span class="emoji">⚠️</span><span>Biological, sewage, or decomposition</span>
+        </button>
+        <button class="option-btn" onclick="select(1,'other','🏠','General or unknown odor')">
+          <span class="emoji">🏠</span><span>General mustiness or unknown source</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Space Size -->
+    <div class="step" id="step-2">
+      <div class="step-label">Step 2 of 5</div>
+      <div class="step-title">What size is the affected space?</div>
+      <div class="step-sub">For vehicles, choose "Single room."</div>
+      <div class="space-y-3">
+        <button class="option-btn" onclick="select(2,'vehicle','🚗','Vehicle or single room')">
+          <span class="emoji">🚗</span><span>Vehicle or single room (under 200 sq ft)</span>
+        </button>
+        <button class="option-btn" onclick="select(2,'small','🛏️','1–2 rooms')">
+          <span class="emoji">🛏️</span><span>1–2 rooms (200–500 sq ft)</span>
+        </button>
+        <button class="option-btn" onclick="select(2,'apartment','🏢','Apartment or condo')">
+          <span class="emoji">🏢</span><span>Full apartment or condo (500–1,200 sq ft)</span>
+        </button>
+        <button class="option-btn" onclick="select(2,'house-sm','🏠','Small house')">
+          <span class="emoji">🏠</span><span>Small house (1,200–2,000 sq ft)</span>
+        </button>
+        <button class="option-btn" onclick="select(2,'house-lg','🏡','Large house')">
+          <span class="emoji">🏡</span><span>Large house (2,000+ sq ft)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Severity -->
+    <div class="step" id="step-3">
+      <div class="step-label">Step 3 of 5</div>
+      <div class="step-title">How severe is the odor?</div>
+      <div class="step-sub">Be honest — this is the biggest factor in pricing.</div>
+      <div class="space-y-3">
+        <button class="option-btn" onclick="select(3,'mild','😐','Mild — noticeable only up close')">
+          <span class="emoji">😐</span><span>Mild — noticeable only up close or in the room a while</span>
+        </button>
+        <button class="option-btn" onclick="select(3,'moderate','😟','Moderate — noticed immediately on entering')">
+          <span class="emoji">😟</span><span>Moderate — detected immediately when entering the space</span>
+        </button>
+        <button class="option-btn" onclick="select(3,'strong','😤','Strong — hits you at the door')">
+          <span class="emoji">😤</span><span>Strong — hits you at the door, hard to be in the space</span>
+        </button>
+        <button class="option-btn" onclick="select(3,'severe','🤢','Severe — overwhelming or long-term')">
+          <span class="emoji">🤢</span><span>Severe — overwhelming, long-term, or subfloor involved</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Duration -->
+    <div class="step" id="step-4">
+      <div class="step-label">Step 4 of 5</div>
+      <div class="step-title">How long has the odor been present?</div>
+      <div class="step-sub">Older odors penetrate deeper and cost more to treat.</div>
+      <div class="space-y-3">
+        <button class="option-btn" onclick="select(4,'recent','📅','Less than 1 month')">
+          <span class="emoji">📅</span><span>Recent — less than 1 month</span>
+        </button>
+        <button class="option-btn" onclick="select(4,'months','🗓️','1–6 months')">
+          <span class="emoji">🗓️</span><span>1–6 months</span>
+        </button>
+        <button class="option-btn" onclick="select(4,'year','📆','6 months to 2 years')">
+          <span class="emoji">📆</span><span>6 months to 2 years</span>
+        </button>
+        <button class="option-btn" onclick="select(4,'longterm','🏚️','More than 2 years')">
+          <span class="emoji">🏚️</span><span>Long-term — more than 2 years or previous occupant unknown</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 5: Purpose -->
+    <div class="step" id="step-5">
+      <div class="step-label">Step 5 of 5</div>
+      <div class="step-title">What's driving the treatment?</div>
+      <div class="step-sub">This helps us understand urgency and documentation needs.</div>
+      <div class="space-y-3">
+        <button class="option-btn" onclick="select(5,'personal','🏠','Personal — I live here')">
+          <span class="emoji">🏠</span><span>Personal — I live in the space and want it odor-free</span>
+        </button>
+        <button class="option-btn" onclick="select(5,'rental','🔑','Rental turnover')">
+          <span class="emoji">🔑</span><span>Rental property — turning a unit between tenants</span>
+        </button>
+        <button class="option-btn" onclick="select(5,'sale','🏡','Selling the property')">
+          <span class="emoji">🏡</span><span>Selling — pre-listing odor treatment</span>
+        </button>
+        <button class="option-btn" onclick="select(5,'purchase','🔍','Just purchased')">
+          <span class="emoji">🔍</span><span>Just purchased — odor left by previous owners</span>
+        </button>
+        <button class="option-btn" onclick="select(5,'commercial','🏢','Commercial or business property')">
+          <span class="emoji">🏢</span><span>Commercial — office, dealership, or business property</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="step" id="step-result">
+      <div class="result-card">
+        <div class="text-center mb-6">
+          <p style="color:var(--teal);font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Your Estimated Range</p>
+          <div class="price-range" id="result-price">$449 – $899</div>
+          <p style="color:#64748B;font-size:0.85rem;margin-top:4px;">Based on your answers — actual quote may vary after inspection</p>
+        </div>
+
+        <div class="mb-6">
+          <p style="font-weight:700;color:var(--navy);margin-bottom:8px;">Factors affecting your estimate:</p>
+          <div id="result-factors"></div>
+        </div>
+
+        <div style="background:#F0FAFA;border-radius:10px;padding:16px;margin-bottom:20px;">
+          <p style="font-weight:700;color:var(--navy);margin-bottom:6px;" id="result-rec-title">Recommended Treatment</p>
+          <p style="color:#475569;font-size:0.9rem;" id="result-rec-body">Based on your situation, we recommend a professional assessment followed by enzyme treatment and ozone to achieve permanent results.</p>
+        </div>
+
+        <div style="background:#FFF7ED;border-left:4px solid var(--orange);border-radius:0 10px 10px 0;padding:14px;margin-bottom:20px;">
+          <p style="font-size:0.85rem;color:#92400E;"><strong>Important:</strong> This estimate is based on your answers. Actual pricing is determined after a free on-site inspection — the contamination depth is the biggest variable we cannot assess without seeing it.</p>
+        </div>
+
+        <!-- Lead Capture Form -->
+        <div id="lead-form-wrap" style="background:linear-gradient(135deg,#1B3A5B 0%,#2E8B8B 100%);border-radius:14px;padding:24px;margin-bottom:16px;">
+          <p style="color:white;font-weight:800;font-size:1.05rem;margin-bottom:4px;">📞 Want Big Al to call you back with an exact quote?</p>
+          <p style="color:rgba(255,255,255,0.8);font-size:0.85rem;margin-bottom:16px;">Leave your number or email — he'll reach out within a few hours with a real price for your specific situation.</p>
+
+          <form
+            name="calculator-lead"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            onsubmit="handleLeadSubmit(event)"
+          >
+            <input type="hidden" name="form-name" value="calculator-lead" />
+            <input type="hidden" name="odor_type" id="f-odor-type" value="" />
+            <input type="hidden" name="space_size" id="f-space-size" value="" />
+            <input type="hidden" name="severity" id="f-severity" value="" />
+            <input type="hidden" name="duration" id="f-duration" value="" />
+            <input type="hidden" name="purpose" id="f-purpose" value="" />
+            <input type="hidden" name="estimate" id="f-estimate" value="" />
+            <p style="display:none;"><input name="bot-field" /></p>
+
+            <div style="margin-bottom:12px;">
+              <input
+                type="text"
+                name="name"
+                placeholder="Your first name"
+                required
+                style="width:100%;padding:13px 16px;border-radius:8px;border:none;font-size:0.95rem;box-sizing:border-box;margin-bottom:10px;"
+              />
+              <input
+                type="text"
+                name="contact"
+                id="contact-input"
+                placeholder="Phone number or email address"
+                required
+                style="width:100%;padding:13px 16px;border-radius:8px;border:none;font-size:0.95rem;box-sizing:border-box;"
+              />
+            </div>
+
+            <button
+              type="submit"
+              style="width:100%;background:#E07A2F;color:white;border:none;padding:14px;border-radius:8px;font-weight:800;font-size:1rem;cursor:pointer;"
+            >
+              Send My Estimate — I'd Like a Callback →
+            </button>
+          </form>
+
+          <p style="color:rgba(255,255,255,0.55);font-size:0.75rem;text-align:center;margin-top:10px;">No spam. No pressure. Just a real quote from a real person.</p>
+        </div>
+
+        <!-- Thank You (hidden until submit) -->
+        <div id="lead-thankyou" style="display:none;background:#D1FAE5;border:2px solid #10B981;border-radius:14px;padding:24px;text-align:center;margin-bottom:16px;">
+          <div style="font-size:2.5rem;margin-bottom:8px;">✅</div>
+          <p style="font-weight:800;color:#065F46;font-size:1.1rem;margin-bottom:6px;">Got it — Big Al will be in touch!</p>
+          <p style="color:#065F46;font-size:0.9rem;margin-bottom:16px;">Expect a call or text within a few hours. He already knows your situation from the calculator, so it'll be a quick, straight-to-the-point quote.</p>
+          <p style="font-size:0.85rem;color:#047857;">Need it faster? Call or text directly:</p>
+          <a href="tel:+19493544313" style="display:inline-block;background:#065F46;color:white;padding:12px 24px;border-radius:8px;font-weight:700;text-decoration:none;margin-top:8px;">📞 (949) 354-4313</a>
+        </div>
+
+        <div class="text-center">
+          <button onclick="restart()" style="background:none;border:none;color:#94A3B8;font-size:0.85rem;cursor:pointer;">Start over with a different situation</button>
+        </div>
+      </div>
+
+      <!-- Related links -->
+      <div style="background:#EAF2F2;border-radius:12px;padding:20px;margin-top:20px;">
+        <p style="font-weight:700;color:var(--navy);margin-bottom:10px;">More Resources</p>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;">
+          <li><a href="/pricing.html" style="color:var(--teal);font-weight:600;text-decoration:none;">→ Full Pricing Guide</a></li>
+          <li><a href="/tools/odor-severity-assessment.html" style="color:var(--teal);font-weight:600;text-decoration:none;">→ Odor Severity Assessment Tool</a></li>
+          <li><a href="/blog/pet-odor-removal-cost-orange-county.html" style="color:var(--teal);font-weight:600;text-decoration:none;">→ Pet Odor Removal Cost Guide</a></li>
+          <li><a href="/blog/smoke-odor-removal-cost-orange-county.html" style="color:var(--teal);font-weight:600;text-decoration:none;">→ Smoke Odor Removal Cost Guide</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="flex justify-between mt-6" id="nav-btns" style="display:flex!important;">
+      <button class="nav-btn btn-back" id="btn-back" onclick="back()" style="display:none;">← Back</button>
+      <div></div>
+    </div>
+
+  </div>
+
+  <footer class="bg-navy text-slate-400 text-center py-8 mt-12 text-sm">
+    <p>© 2026 OC Refresh — Orange County Odor Removal &nbsp;·&nbsp; <a href="/index.html" class="hover:text-white">Home</a> &nbsp;·&nbsp; <a href="/free-quote.html" class="hover:text-white">Free Quote</a></p>
+  </footer>
+
+  <script>
+    const answers = {};
+    let currentStep = 1;
+    const totalSteps = 5;
+
+    function select(step, value, emoji, label) {
+      answers['step' + step] = { value, emoji, label };
+
+      // Highlight selected
+      const stepEl = document.getElementById('step-' + step);
+      stepEl.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      event.currentTarget.classList.add('selected');
+
+      // Auto-advance after short delay
+      setTimeout(() => {
+        if (step < totalSteps) {
+          goToStep(step + 1);
+        } else {
+          showResult();
+        }
+      }, 300);
+    }
+
+    function goToStep(n) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById('step-' + n).classList.add('active');
+      currentStep = n;
+      updateProgress(n);
+      document.getElementById('btn-back').style.display = n > 1 ? 'block' : 'none';
+    }
+
+    function back() {
+      if (currentStep > 1) goToStep(currentStep - 1);
+    }
+
+    function updateProgress(n) {
+      const pct = Math.round((n / totalSteps) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('step-counter').textContent = 'Step ' + n + ' of ' + totalSteps;
+      document.getElementById('step-pct').textContent = pct + '%';
+    }
+
+    function showResult() {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById('step-result').classList.add('active');
+      document.getElementById('progress-fill').style.width = '100%';
+      document.getElementById('step-counter').textContent = 'Your Estimate';
+      document.getElementById('step-pct').textContent = '100%';
+      document.getElementById('btn-back').style.display = 'block';
+      calculateResult();
+      populateHiddenFields();
+    }
+
+    function calculateResult() {
+      const type = answers.step1?.value;
+      const size = answers.step2?.value;
+      const severity = answers.step3?.value;
+      const duration = answers.step4?.value;
+      const purpose = answers.step5?.value;
+
+      // Base ranges by type + size
+      let low = 299, high = 699;
+
+      // Type adjustments
+      if (type === 'vehicle') { low = 299; high = 549; }
+      else if (type === 'pet') { low = 449; high = 899; }
+      else if (type === 'smoke') { low = 599; high = 1199; }
+      else if (type === 'mold') { low = 499; high = 999; }
+      else if (type === 'bio') { low = 1200; high = 3500; }
+      else if (type === 'other') { low = 349; high = 699; }
+
+      // Skip size adjustment for vehicles
+      if (type !== 'vehicle') {
+        if (size === 'vehicle' || size === 'small') { /* base */ }
+        else if (size === 'apartment') { low = Math.round(low * 1.6); high = Math.round(high * 1.7); }
+        else if (size === 'house-sm') { low = Math.round(low * 2.0); high = Math.round(high * 2.2); }
+        else if (size === 'house-lg') { low = Math.round(low * 2.8); high = Math.round(high * 3.2); }
+      }
+
+      // Severity adjustments
+      if (severity === 'mild') { low = Math.round(low * 0.75); high = Math.round(high * 0.8); }
+      else if (severity === 'strong') { low = Math.round(low * 1.3); high = Math.round(high * 1.4); }
+      else if (severity === 'severe') { low = Math.round(low * 1.7); high = Math.round(high * 2.0); }
+
+      // Duration adjustments
+      if (duration === 'recent') { low = Math.round(low * 0.85); high = Math.round(high * 0.9); }
+      else if (duration === 'year') { low = Math.round(low * 1.2); high = Math.round(high * 1.3); }
+      else if (duration === 'longterm') { low = Math.round(low * 1.5); high = Math.round(high * 1.8); }
+
+      // Round to nearest $50
+      low = Math.round(low / 50) * 50;
+      high = Math.round(high / 50) * 50;
+
+      document.getElementById('result-price').textContent = '$' + low.toLocaleString() + ' – $' + high.toLocaleString();
+
+      // Factors
+      const factors = [];
+      if (severity === 'severe' || severity === 'strong') factors.push(['factor-up', 'Severity increases cost']);
+      if (duration === 'longterm' || duration === 'year') factors.push(['factor-up', 'Duration increases cost']);
+      if (size === 'house-lg' || size === 'house-sm') factors.push(['factor-up', 'Larger space']);
+      if (severity === 'mild') factors.push(['factor-down', 'Mild severity — lower end likely']);
+      if (duration === 'recent') factors.push(['factor-down', 'Recent odor — easier to treat']);
+      if (size === 'vehicle' || size === 'small') factors.push(['factor-down', 'Smaller space']);
+      if (type === 'bio') factors.push(['factor-up', 'Biohazard requires licensed remediation first']);
+      if (purpose === 'commercial') factors.push(['factor-up', 'Commercial may require custom quote']);
+
+      const factorHtml = factors.map(([cls, label]) =>
+        `<span class="factor-tag ${cls}">${label}</span>`
+      ).join('');
+      document.getElementById('result-factors').innerHTML = factorHtml || '<span class="factor-tag factor-down">Standard situation — estimate is typical</span>';
+
+      // Recommendation
+      const recs = {
+        pet: { title: 'Recommended: Enzyme + Ozone Treatment', body: 'UV inspection to locate contamination, enzyme treatment at the source, professional ozone as the final step. If padding is saturated, replacement is the most reliable path.' },
+        smoke: { title: 'Recommended: Ozone + Surface Treatment', body: 'Professional ozone treatment combined with TSP wall wash and shellac primer on affected surfaces. HVAC filter replacement included.' },
+        mold: { title: 'Recommended: Moisture Assessment + Hydroxyl', body: 'Identify and address moisture source first. Hydroxyl or ozone treatment addresses residual airborne mold VOCs after the source is fixed.' },
+        vehicle: { title: 'Recommended: Interior Detail + Ozone', body: 'Interior detail with enzyme-based cleaner on all fabric surfaces, cabin air filter replacement, professional ozone treatment with HVAC on recirculate.' },
+        bio: { title: 'Requires Biohazard Remediation First', body: 'Biological and decomposition situations require licensed biohazard remediation before any odor treatment. We can coordinate with the right professionals.' },
+        other: { title: 'Recommended: Professional Assessment', body: 'We will assess the source, identify the odor type, and recommend the most appropriate treatment — ozone, hydroxyl, or enzyme-based.' },
+      };
+      const rec = recs[type] || recs.other;
+      document.getElementById('result-rec-title').textContent = rec.title;
+      document.getElementById('result-rec-body').textContent = rec.body;
+    }
+
+    function restart() {
+      Object.keys(answers).forEach(k => delete answers[k]);
+      currentStep = 1;
+      document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+      goToStep(1);
+      document.getElementById('progress-fill').style.width = '20%';
+      document.getElementById('step-counter').textContent = 'Step 1 of 5';
+      document.getElementById('step-pct').textContent = '20%';
+      // Reset form state
+      document.getElementById('lead-form-wrap').style.display = 'block';
+      document.getElementById('lead-thankyou').style.display = 'none';
+    }
+
+    // Populate hidden fields when result is shown
+    function populateHiddenFields() {
+      document.getElementById('f-odor-type').value  = answers.step1?.label || '';
+      document.getElementById('f-space-size').value = answers.step2?.label || '';
+      document.getElementById('f-severity').value   = answers.step3?.label || '';
+      document.getElementById('f-duration').value   = answers.step4?.label || '';
+      document.getElementById('f-purpose').value    = answers.step5?.label || '';
+      document.getElementById('f-estimate').value   = document.getElementById('result-price').textContent;
+    }
+
+    // Handle lead form submission via fetch (stay on page)
+    function handleLeadSubmit(e) {
+      e.preventDefault();
+      populateHiddenFields();
+      const form = e.target;
+      const data = new FormData(form);
+
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString()
+      })
+      .then(() => {
+        document.getElementById('lead-form-wrap').style.display = 'none';
+        document.getElementById('lead-thankyou').style.display = 'block';
+      })
+      .catch(() => {
+        // Fallback — show thank you anyway, Netlify may have accepted it
+        document.getElementById('lead-form-wrap').style.display = 'none';
+        document.getElementById('lead-thankyou').style.display = 'block';
+      });
+    }
+  </script>
+</body>
+</html>

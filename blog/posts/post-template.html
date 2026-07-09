@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Blog | OC Refresh</title>
+  <meta name="description" id="page-desc" content="OC Refresh blog post" />
+  <link rel="stylesheet" href="../../assets/css/style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{navy:{800:'#0C1F3F',900:'#071428'},brand:{teal:'#00B8CC'}}}}}</script>
+  <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.ico" />
+  <!-- Marked.js for Markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    .prose h2 { font-size:1.5rem; font-weight:800; color:#0C1F3F; margin:2.5rem 0 1rem; padding-bottom:.5rem; border-bottom:3px solid #00B8CC; }
+    .prose h3 { font-size:1.15rem; font-weight:700; color:#0C1F3F; margin:1.5rem 0 .5rem; }
+    .prose p  { margin-bottom:1.25rem; color:#334155; line-height:1.75; }
+    .prose ul,.prose ol { margin:0 0 1.25rem 1.5rem; color:#334155; }
+    .prose li { margin-bottom:.4rem; line-height:1.7; }
+    .prose strong { color:#0C1F3F; }
+    .prose table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:.95rem; }
+    .prose th { background:#0C1F3F; color:white; padding:10px 14px; text-align:left; }
+    .prose td { padding:10px 14px; border-bottom:1px solid #e2e8f0; color:#334155; vertical-align:top; }
+    .prose tr:nth-child(even) td { background:#f8fafc; }
+    .prose blockquote { border-left:4px solid #00B8CC; background:#f0fafa; padding:16px 20px; margin:1.5rem 0; border-radius:0 8px 8px 0; color:#334155; font-style:italic; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <div class="highlight-strip">
+    🌬️ <strong>OC Refresh</strong> — Orange County Odor Removal Specialists &nbsp;·&nbsp;
+    <a href="tel:+19493544313" class="underline">(949) 354-4313</a>
+  </div>
+
+  <header class="bg-navy sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="../../index.html" class="flex-shrink-0">
+          <img src="../../assets/images/logo-dark.png" alt="OC Refresh Logo" class="h-10 w-auto" />
+        </a>
+        <nav class="hidden lg:flex items-center gap-8">
+          <a href="../../index.html" class="nav-link">Home</a>
+          <a href="../../odor-removal.html" class="nav-link">Odor Removal</a>
+          <a href="../../pricing.html" class="nav-link">Pricing</a>
+          <a href="../../blog/index.html" class="nav-link">Blog</a>
+          <a href="../../service-areas.html" class="nav-link">Service Areas</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="tel:+19493544313" class="hidden sm:inline-flex btn-primary text-sm">📞 (949) 354-4313</a>
+          <button id="menu-btn" class="lg:hidden p-2 text-white rounded">
+            <svg class="icon-menu w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-menu">
+      <a href="../../index.html" class="mobile-nav-link">Home</a>
+      <a href="../../odor-removal.html" class="mobile-nav-link">Odor Removal</a>
+      <a href="../../blog/index.html" class="mobile-nav-link">Blog</a>
+      <a href="../../free-quote.html" class="mobile-nav-link" style="color:#00B8CC;font-weight:700;">Get Free Quote →</a>
+    </div>
+  </header>
+
+  <!-- Hero — populated by JS -->
+  <section class="hero-gradient text-white py-14 lg:py-18">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span id="post-category" class="text-sm font-semibold uppercase tracking-widest mb-3 inline-block" style="color:#00B8CC;"></span>
+      <h1 id="post-title" class="font-display font-extrabold text-3xl sm:text-4xl mb-4"></h1>
+      <p id="post-meta" class="text-slate-300 text-sm"></p>
+    </div>
+  </section>
+
+  <!-- Article body — populated by JS -->
+  <article class="section bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="post-body" class="prose max-w-none"></div>
+    </div>
+  </article>
+
+  <!-- CTA -->
+  <section class="section bg-navy">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-4">Ready to Eliminate the Odor for Good?</h2>
+      <p class="text-slate-400 mb-8">OC Refresh removes odors at the source across Orange County — with documented before-and-after results. Free quote, same-day available.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="tel:+19493544313" class="btn-primary">📞 Call (949) 354-4313</a>
+        <a href="../../free-quote.html" class="btn-outline">Get Free Quote →</a>
+      </div>
+      <p class="text-slate-500 text-sm mt-6">✅ Same-day available &nbsp;·&nbsp; ✅ Fully insured &nbsp;·&nbsp; ✅ Results guaranteed</p>
+    </div>
+  </section>
+
+  <footer class="bg-navy-dark text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center text-sm">
+      <img src="../../assets/images/logo-dark.png" alt="OC Refresh Logo" class="h-10 w-auto mx-auto mb-4" />
+      <p>© 2026 OC Refresh. Odor removal across Orange County, CA.</p>
+      <p class="mt-2"><a href="../../index.html" class="hover:text-white">Home</a> &nbsp;·&nbsp; <a href="../../blog/index.html" class="hover:text-white">Blog</a> &nbsp;·&nbsp; <a href="../../free-quote.html" class="hover:text-white">Free Quote</a></p>
+    </div>
+  </footer>
+
+  <div class="float-contact">
+    <a href="sms:+19493544313" class="float-btn float-btn-text">💬 Text Us</a>
+    <a href="tel:+19493544313" class="float-btn float-btn-call">📞 (949) 354-4313</a>
+  </div>
+
+  <script src="../../assets/js/main.js"></script>
+  <script>
+    // Parse the markdown file referenced in the URL query string
+    // e.g. /blog/posts/post-template.html?post=my-post-slug
+    // OR reads the post slug from the filename if accessed directly
+    async function loadPost() {
+      try {
+        // Get the post slug from URL or use index
+        const params = new URLSearchParams(window.location.search);
+        let slug = params.get('post');
+
+        if (!slug) {
+          // Try to extract from the referrer or just show error
+          document.getElementById('post-title').textContent = 'Post not found';
+          return;
+        }
+
+        // Fetch the markdown file
+        const response = await fetch(`/blog/posts/${slug}.md`);
+        if (!response.ok) throw new Error('Post not found');
+
+        const raw = await response.text();
+
+        // Parse frontmatter and body
+        const fmMatch = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+        if (!fmMatch) throw new Error('Invalid post format');
+
+        const fm = {};
+        fmMatch[1].split('\n').forEach(line => {
+          const [key, ...val] = line.split(': ');
+          if (key) fm[key.trim()] = val.join(': ').trim().replace(/^["']|["']$/g, '');
+        });
+
+        const body = fmMatch[2];
+
+        // Set page metadata
+        document.getElementById('page-title').textContent = `${fm.title} | OC Refresh`;
+        document.getElementById('page-desc').setAttribute('content', fm.description || '');
+        document.getElementById('post-title').textContent = fm.title || '';
+        document.getElementById('post-category').textContent = fm.category || 'Odor Removal Tips';
+
+        // Format date
+        if (fm.date) {
+          const d = new Date(fm.date);
+          document.getElementById('post-meta').textContent =
+            `By Big Al Sene, OC Refresh · ${d.toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'})}`;
+        }
+
+        // Render markdown body
+        document.getElementById('post-body').innerHTML = marked.parse(body);
+
+      } catch (err) {
+        document.getElementById('post-title').textContent = 'Post not found';
+        document.getElementById('post-body').innerHTML =
+          '<p>Sorry, this post could not be loaded. <a href="/blog/index.html">Back to blog →</a></p>';
+      }
+    }
+
+    loadPost();
+  </script>
+</body>
+</html>
